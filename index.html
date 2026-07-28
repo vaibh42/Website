@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go Out With Me? ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4,#fad0c4);
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:430px;
+    padding:35px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+    position:relative;
+    z-index:10;
+}
+
+.page{
+    display:none;
+}
+
+#page1{
+    display:block;
+}
+
+h1{
+    color:#ff4d6d;
+    margin-bottom:20px;
+}
+
+h2{
+    color:#555;
+    margin-top:15px;
+}
+
+p{
+    color:#666;
+    font-size:18px;
+    margin:20px 0;
+}
+
+button{
+    padding:14px 28px;
+    margin:10px;
+    border:none;
+    border-radius:40px;
+    cursor:pointer;
+    font-size:18px;
+    transition:.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.no{
+    background:#efefef;
+}
+
+.tenor-gif-embed{
+    width:260px !important;
+    margin:0 auto 20px auto;
+}
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:22px;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-120px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<div class="card">
+
+<!-- PAGE 1 -->
+<div id="page1" class="page">
+
+<h1>Will you go out with me? ❤️</h1>
+
+<p>I have something special to ask you...</p>
+
+<button class="yes" onclick="showPage('page2')">Yes 💖</button>
+
+<button class="no" onclick="showPage('page3')">No 😢</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+
+<h1>Would you like to go for your favourite dish? </h1>
+
+<button class="yes" onclick="showPage('page4')">Yes ❤️</button>
+
+<button class="no" onclick="showPage('page5')">No 😭</button>
+
+</div>
+
+<div id="page3" class="page" style="display:none;">
+
+    <div class="tenor-gif-embed"
+         data-postid="3678995533591623282"
+         data-share-method="host"
+         data-aspect-ratio="1"
+         data-width="100%">
+    </div>
+
+    <h1>🥺</h1>
+
+    <p>I was really hoping you'd say yes...</p>
+
+    <button class="yes" onclick="showPage('page1')">⬅ Back</button>
+
+</div>
+
+<!-- FINAL PAGE -->
+<div id="page4" class="page">
+
+<div class="tenor-gif-embed"
+     data-postid="12992812348148825957"
+     data-share-method="host"
+     data-aspect-ratio="1"
+     data-width="100%">
+</div>
+
+<h1>🎉 YAYYYYY!! ❤️</h1>
+
+<h2>We're going out!</h2>
+
+<h2>📅 1st August</h2>
+
+<p>Can't wait to see you! 💕</p>
+
+</div>
+
+</div>
+
+<script>
+function showPage(pageId){
+
+    let pages=document.querySelectorAll(".page");
+
+    pages.forEach(function(page){
+        page.style.display="none";
+    });
+
+    document.getElementById(pageId).style.display="block";
+}
+
+// Floating hearts
+function createHeart(){
+
+    const heart=document.createElement("div");
+
+    heart.className="heart";
+
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+
+    heart.style.fontSize=(18+Math.random()*18)+"px";
+
+    heart.style.animationDuration=(4+Math.random()*3)+"s";
+
+    document.getElementById("hearts").appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },7000);
+}
+
+setInterval(createHeart,400);
+
+</script>
+
+<script async src="https://tenor.com/embed.js"></script>
+
+</body>
+</html>
